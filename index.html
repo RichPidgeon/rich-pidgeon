@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE RICH PIGEON FILES</title>
+    <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Permanent+Marker&family=Special+Elite&family=Gochi+Hand&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --paper: #fffef2;
+            --ink: #1b1b1b;
+            --red-ink: #d11d1d;
+            --blue-ink: #003399;
+            --note-yellow: #fff9a3;
+        }
+
+        body {
+            background-color: #222;
+            background-image: radial-gradient(#333 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: var(--ink);
+            font-family: 'Architects Daughter', cursive;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* THE NOTEBOOK PAGE */
+        .notebook {
+            background: var(--paper);
+            max-width: 850px;
+            width: 100%;
+            min-height: 100vh;
+            padding: 60px 50px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            position: relative;
+            border-left: 40px solid #eee;
+            border-radius: 2px 15px 5px 2px;
+            overflow: hidden;
+        }
+
+        /* BLUE NOTEBOOK LINES */
+        .notebook::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: linear-gradient(#e1eefb 1px, transparent 1px);
+            background-size: 100% 28px;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.6;
+        }
+
+        /* THE COFFEE STAIN */
+        .coffee-stain {
+            position: absolute;
+            top: 450px;
+            right: -70px;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(75, 46, 22, 0.15) 0%, rgba(75, 46, 22, 0.05) 50%, transparent 70%);
+            border: 2px solid rgba(75, 46, 22, 0.1);
+            border-radius: 50%;
+            z-index: 5;
+            pointer-events: none;
+            transform: rotate(15deg);
+        }
+
+        /* THE IMAGE CONTAINER (TAPED DOWN) */
+        .photo-evidence {
+            background: white;
+            padding: 15px;
+            border: 1px solid #ddd;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            width: fit-content;
+            margin: 20px auto;
+            transform: rotate(-1.5deg);
+            position: relative;
+            z-index: 10;
+        }
+
+        .photo-evidence img {
+            max-width: 100%;
+            width: 450px; /* Adjust based on your image size */
+            height: auto;
+            display: block;
+            border: 1px solid #eee;
+        }
+
+        /* TAPE EFFECT */
+        .tape {
+            position: absolute;
+            width: 100px;
+            height: 30px;
+            background: rgba(255, 255, 255, 0.5);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            z-index: 11;
+        }
+        .tape-tl { top: -10px; left: -30px; transform: rotate(-35deg); }
+        .tape-tr { top: -10px; right: -30px; transform: rotate(35deg); }
+
+        /* WARNING STICKY NOTE */
+        .sticky {
+            background: var(--note-yellow);
+            padding: 15px;
+            box-shadow: 4px 4px 10px rgba(0,0,0,0.1);
+            font-family: 'Gochi Hand', cursive;
+            font-size: 1.1rem;
+            z-index: 15;
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 200px;
+            transform: rotate(5deg);
+        }
+
+        /* HEADERS */
+        header { text-align: center; margin-bottom: 40px; position: relative; z-index: 2; }
+        h1 { font-family: 'Permanent Marker', cursive; font-size: 3rem; margin: 0; transform: rotate(-1deg); }
+        .case-status { font-family: 'Special Elite', cursive; color: var(--red-ink); font-size: 1.5rem; display: block; margin-top: 5px; }
+        .hook { font-family: 'Architects Daughter', cursive; font-size: 1.4rem; margin-top: 20px; color: var(--blue-ink); font-weight: bold; }
+
+        /* POLICE FILE BOX */
+        .police-file {
+            border: 3px solid #000;
+            padding: 25px;
+            margin: 40px 0;
+            background: rgba(255,255,255,0.7);
+            position: relative;
+            z-index: 2;
+            transform: rotate(0.5deg);
+        }
+        .police-file h2 { font-family: 'Special Elite', cursive; margin-top: 0; background: #000; color: #fff; display: inline-block; padding: 5px 15px; }
+        .file-entry { margin: 10px 0; font-size: 1.2rem; border-bottom: 1px dotted #999; }
+
+        /* RED CIRCLES & ARROWS */
+        .red-mark { color: var(--red-ink); font-family: 'Gochi Hand', cursive; font-weight: bold; position: absolute; z-index: 20; }
+        .circle-hat { border: 3px solid var(--red-ink); border-radius: 50%; width: 120px; height: 80px; top: 120px; left: 50%; margin-left: -60px; pointer-events: none; }
+
+        /* FAKE FORM */
+        .fake-form { border: 2px solid #000; padding: 30px; background: #eee; margin-top: 50px; position: relative; z-index: 2; transform: rotate(-1deg); }
+        .underline { border-bottom: 2px solid #000; width: 60%; display: inline-block; height: 25px; }
+
+        /* LINKS */
+        .investigation-links { margin-top: 60px; text-align: center; border-top: 2px solid #000; padding-top: 40px; position: relative; z-index: 2; }
+        .btn { display: inline-block; margin: 10px; padding: 12px 25px; border: 2px solid #000; text-decoration: none; color: #000; font-family: 'Permanent Marker', cursive; font-size: 1.4rem; background: #fff; box-shadow: 4px 4px 0px #000; transition: 0.1s; }
+        .btn:hover { background: #ffff00; transform: translate(2px, 2px); box-shadow: 2px 2px 0px #000; }
+        .ca-box { background: #000; color: #00ff00; padding: 15px; font-family: monospace; word-break: break-all; margin-top: 20px; cursor: pointer; border: 2px dashed #00ff00; }
+
+        /* TERRIBLY DRAWN BREAD SVG */
+        .bread-svg { position: absolute; bottom: 80px; left: 40px; transform: rotate(-20deg); z-index: 12; }
+
+        footer { text-align: center; margin-top: 100px; padding-bottom: 50px; font-family: 'Special Elite', cursive; border-top: 1px solid #000; padding-top: 30px; font-size: 1.1rem; }
+
+        @media (max-width: 600px) {
+            .notebook { padding: 30px 15px; }
+            .sticky { position: relative; top: 0; right: 0; width: 100%; transform: none; margin-bottom: 20px; }
+            .photo-evidence img { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="notebook">
+        <div class="coffee-stain"></div>
+        
+        <!-- WARNING STICKY -->
+        <div class="sticky">
+            <div class="sticky-tape" style="top: -10px; left: 30%; background: rgba(0,0,0,0.1); width: 60px; height: 20px; transform: rotate(-2deg);"></div>
+            <strong style="color:red; text-decoration: underline;">WARNING</strong><br>
+            Subject refuses interviews.<br>
+            Do not approach with breadcrumbs.
+        </div>
+
+        <div class="content">
+            <header>
+                <h1>THE RICH PIGEON FILES</h1>
+                <span class="case-status">Case Status: OPEN</span>
+                <div class="hook">
+                    Nobody knows where he got the money.<br>
+                    Everyone has a theory.
+                </div>
+            </header>
+
+            <!-- HERO PHOTO -->
+            <section class="photo-evidence">
+                <div class="tape tape-tl"></div>
+                <div class="tape tape-tr"></div>
+                <div style="font-family: 'Special Elite'; font-size: 0.9rem; margin-bottom: 10px; color: #666;">EXHIBIT A: LAST KNOWN PHOTOGRAPH</div>
+                
+                <!-- RED CIRCLE ON HAT AREA -->
+                <div class="red-mark circle-hat"></div>
+                <div class="red-mark" style="top: 100px; left: 70%; transform: rotate(15deg);">LOOK HERE!</div>
+
+                <!-- THIS IS YOUR IMAGE -->
+                <img src="pigeon.jpg" alt="Rich Pigeon" onerror="this.src='https://via.placeholder.com/450x450?text=NAME+YOUR+IMAGE+pigeon.jpg'">
+                
+                <div class="hero-caption">
+                    <strong>Last seen:</strong> Somewhere over Monaco.<br>
+                    <strong>Activity:</strong> Carrying one loaf of bread.
+                </div>
+            </section>
+
+            <!-- TERRIBLE BREAD SVG -->
+            <div class="bread-svg">
+                <div class="red-mark" style="top: -20px; left: 0;">EXHIBIT B:</div>
+                <svg width="80" height="50" viewBox="0 0 80 50">
+                    <rect x="10" y="10" width="60" height="30" rx="10" fill="#cd853f" stroke="black" stroke-width="2" />
+                    <line x1="25" y1="15" x2="35" y2="35" stroke="black" opacity="0.3" />
+                    <line x1="45" y1="15" x2="55" y2="35" stroke="black" opacity="0.3" />
+                </svg>
+                <div class="red-mark" style="bottom: -15px; left: 0; font-size: 0.8rem;">HOW?</div>
+            </div>
+
+            <!-- POLICE FILE -->
+            <section class="police-file">
+                <h2>OFFICIAL DOSSIER</h2>
+                <div class="file-entry"><strong>Name:</strong> Rich Pigeon</div>
+                <div class="file-entry"><strong>Occupation:</strong> Unknown</div>
+                <div class="file-entry"><strong>Net Worth:</strong> Unknown</div>
+                <div class="file-entry"><strong>Favorite Food:</strong> Breadcrumbs</div>
+                <div class="file-entry"><strong>Threat Level:</strong> Low</div>
+                <div class="file-entry" style="color:var(--red-ink)"><strong>Wealth Level:</strong> Concerning</div>
+            </section>
+
+            <!-- ALIASES -->
+            <section style="margin: 40px 0;">
+                <h2 style="font-family: 'Permanent Marker'">KNOWN ALIASES:</h2>
+                <ul style="font-family: 'Special Elite'; list-style: none; padding: 0; font-size: 1.2rem;">
+                    <li>• The Bread Baron</li>
+                    <li>• Park Billionaire</li>
+                    <li>• The Beaked Billionaire</li>
+                    <li>• The Bird of Wall Street</li>
+                </ul>
+            </section>
+
+            <!-- WITNESSES -->
+            <section style="margin: 40px 0; border-left: 3px solid var(--blue-ink); padding-left: 20px;">
+                <h2 style="font-family: 'Permanent Marker'; color: var(--blue-ink);">WITNESS STATEMENTS:</h2>
+                <p style="font-style: italic;">"I watched him buy an entire bakery." — Local Duck</p>
+                <p style="font-style: italic;">"He tipped me a gold coin." — Anonymous Squirrel</p>
+                <p style="font-style: italic;">"I’ve never seen him flap his wings." — Park Ranger</p>
+            </section>
+
+            <!-- FAKE FORM -->
+            <section class="fake-form">
+                <h3 style="font-family: 'Permanent Marker'; margin-top: 0;">REPORT A SIGHTING:</h3>
+                <div class="form-row">Location: <span class="underline"></span></div>
+                <div class="form-row">How many breadcrumbs? <span class="underline"></span></div>
+                <div class="form-row">
+                    Did he answer questions? <br>
+                    <input type="checkbox"> Yes &nbsp;&nbsp;&nbsp;
+                    <input type="checkbox" checked> No
+                </div>
+            </section>
+
+            <!-- INVESTIGATION LINKS -->
+            <section class="investigation-links">
+                <h2 style="font-family: 'Permanent Marker'">OFFICIAL INVESTIGATION LINKS</h2>
+                <div class="link-grid">
+                    <a href="https://dexscreener.com/solana/5cnVq9aknC1hPd7XanvtrytBSEi2RuyZ6GifQh9TnMpm" class="btn" target="_blank">CHART</a>
+                    <a href="https://x.com/RichPidgeonSOL" class="btn" target="_blank">X (UPDATES)</a>
+                </div>
+                <div style="font-family: 'Special Elite'; margin-top: 30px;">CLASSIFIED EVIDENCE STRING:</div>
+                <div class="ca-box" id="caBox">
+                    5cnVq9aknC1hPd7XanvtrytBSEi2RuyZ6GifQh9TnMpm
+                </div>
+                <p id="copyStatus" style="color: var(--red-ink); display: none; margin-top: 10px; font-weight: bold;">EVIDENCE SECURED (COPIED)</p>
+            </section>
+
+            <footer>
+                The investigation is ongoing.<br>
+                If you see Rich Pigeon… don’t ask questions.
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        const caBox = document.getElementById('caBox');
+        const status = document.getElementById('copyStatus');
+
+        caBox.addEventListener('click', () => {
+            const text = caBox.innerText.trim();
+            navigator.clipboard.writeText(text).then(() => {
+                status.style.display = 'block';
+                setTimeout(() => { status.style.display = 'none'; }, 2000);
+            });
+        });
+    </script>
+</body>
+</html>
